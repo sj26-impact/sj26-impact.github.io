@@ -535,7 +535,6 @@ main{margin-left:236px}
     <h2 style="font-size:clamp(34px,5vw,54px)">Get the full report<span class="it" style="display:block;font-size:.6em;color:var(--yel);margin-top:6px">free PDF, 18 pages</span></h2>
     <p style="margin:14px 0 24px;max-width:46ch">Every event, figure and highlight from SJ26 in one file, ready to read, print or share.</p>
     <a class="dlb" id="dlb" href="SJ26_Economic_Impact.pdf" download="SJ26_Economic_Impact.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>Download the PDF <small>3.3 MB</small></a>
-    <div class="cnt" id="cnt" hidden aria-live="polite"><div><b id="cv">0</b><span>visits</span></div><div><b id="cd">0</b><span>report downloads</span></div></div>
    </div>
   </div>
  </div>
@@ -668,12 +667,10 @@ gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1
 {const NS='sj26-economic-impact',API='https://abacus.jasoncameron.dev';
  const live=!/claude|anthropic|localhost|127\.0\.0\.1/.test(location.hostname);
  const call=(op,key)=>fetch(`${API}/${op}/${NS}/${key}`,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>j&&typeof j.value==='number'?j.value:null).catch(()=>null);
- const show=(id,v)=>{if(typeof v==='number'){$(id).textContent=fmt(v);$('#cnt').hidden=false}};
  let seen=false;try{seen=sessionStorage.getItem('sj26-visit')==='1';sessionStorage.setItem('sj26-visit','1')}catch(e){}
- call(live&&!seen?'hit':'get','visits').then(v=>show('#cv',v));
- call('get','downloads').then(v=>show('#cd',v));
+ if(live&&!seen)call('hit','visits');
  $('#dlb').addEventListener('click',async e=>{
-  if(live)call('hit','downloads').then(v=>show('#cd',v));
+  if(live)call('hit','downloads');
   const C=window.claude;if(!(C&&C.use))return;
   e.preventDefault();
   try{const d=await C.use('downloads');if(!d)return;const b=await (await fetch('SJ26_Economic_Impact.pdf')).blob();await d.save({filename:'SJ26_Economic_Impact.pdf',data:b})}catch(err){}
