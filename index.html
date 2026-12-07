@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SJ26 Economic Impact Infographic</title>
+<meta name="description" content="365 days, 7 major sporting events: the economic impact of SJ26 on San Jose.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sj26-impact.github.io/">
+<meta property="og:site_name" content="SJ26 Economic Impact Microsite">
+<meta property="og:title" content="SJ26 Economic Impact Microsite">
+<meta property="og:description" content="365 days, 7 major sporting events: the economic impact of SJ26 on San Jose.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SJ26 Economic Impact Microsite">
+<title>SJ26 Economic Impact Microsite</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=DM+Serif+Display:ital@1&family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -532,9 +540,9 @@ main{margin-left:236px}
   <div class="dlg">
    <div class="cover"><img src="img/sj26-logo.svg" alt="" style="width:90px"><span class="bar"></span><h3>SJ26 Economic Impact Report</h3><span class="it">seven major events, 365 days</span></div>
    <div>
-    <h2 style="font-size:clamp(34px,5vw,54px)">Get the full report<span class="it" style="display:block;font-size:.6em;color:var(--yel);margin-top:6px">free PDF, 18 pages</span></h2>
-    <p style="margin:14px 0 24px;max-width:46ch">Every event, figure and highlight from SJ26 in one file, ready to read, print or share.</p>
-    <a class="dlb" id="dlb" href="SJ26_Economic_Impact.pdf" download="SJ26_Economic_Impact.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>Download the PDF <small>3.3 MB</small></a>
+    <h2 style="font-size:clamp(34px,5vw,54px)">Get the full report<span class="it" style="display:block;font-size:.6em;color:var(--yel);margin-top:6px">the complete economic impact analysis</span></h2>
+    <p style="margin:14px 0 24px;max-width:46ch">The full report by SportsEconomics, LLC: methodology, event-by-event findings and the return on the city’s investment. Free PDF, 31 pages.</p>
+    <a class="dlb" id="dlb" href="SJ26_Economic_Impact_Report.pdf" download="SJ26_Economic_Impact_Report.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>Download the PDF <small>1 MB</small></a>
    </div>
   </div>
  </div>
@@ -673,7 +681,7 @@ gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1
   if(live)call('hit','downloads');
   const C=window.claude;if(!(C&&C.use))return;
   e.preventDefault();
-  try{const d=await C.use('downloads');if(!d)return;const b=await (await fetch('SJ26_Economic_Impact.pdf')).blob();await d.save({filename:'SJ26_Economic_Impact.pdf',data:b})}catch(err){}
+  try{const d=await C.use('downloads');if(!d)return;const b=await (await fetch('SJ26_Economic_Impact_Report.pdf')).blob();await d.save({filename:'SJ26_Economic_Impact_Report.pdf',data:b})}catch(err){}
  })}
 
 /* ---------- skyline (line art) ---------- */
